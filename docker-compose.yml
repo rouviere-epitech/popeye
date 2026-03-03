@@ -10,7 +10,9 @@ services:
       REDIS_HOST: redis
     networks:
       - poll-tier
-    restart: always
+    restart: on-failure
+    depends_on:
+      - redis
 
   redis:
     image: redis:7
